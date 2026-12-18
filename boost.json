@@ -11,6 +11,9 @@
     "nightwatch": false,
     "sail": true,
     "skills": [
+        "infer-conventions",
+        "laravel-best-practices",
+        "testing-best-practices",
         "package-development"
     ]
 }
