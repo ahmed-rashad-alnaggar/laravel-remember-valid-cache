@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -12,23 +15,27 @@ jobs:
       matrix:
         include:
           - php: '8.2'
-            testbench: '^10.0'
+            laravel: '^12.0'
           - php: '8.3'
-            testbench: '^10.0'
+            laravel: '^12.0'
           - php: '8.3'
-            testbench: '^11.0'
+            laravel: '^13.0'
           - php: '8.4'
-            testbench: '^11.0'
+            laravel: '^13.0'
           - php: '8.5'
-            testbench: '^11.0'
+            laravel: '^13.0'
 
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite
           coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
       - name: Resolve dependencies
-        run: composer update --with orchestra/testbench:${{ matrix.testbench }} --no-interaction --prefer-dist
-      - run: composer test
+        run: composer update --with laravel/framework:${{ matrix.laravel }} --no-interaction --prefer-dist ${{ matrix.php == '8.2' && '--prefer-lowest' || '' }}
+      - run: composer test -- --fail-on-skipped
       - run: composer lint

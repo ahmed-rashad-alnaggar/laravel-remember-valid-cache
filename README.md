@@ -1,19 +1,19 @@
-# Laravel Remember Valid
+# Laravel Remember Valid Cache
 
-![I Stand With Palestine Badge](./arts/PalestineBadge.svg)
+![I Stand With Palestine Badge](https://raw.githubusercontent.com/ahmed-rashad-alnaggar/laravel-remember-valid-cache/main/arts/PalestineBadge.svg)
 
-![I Stand With Palestine Banner](./arts/PalestineBanner.svg)
+![I Stand With Palestine Banner](https://raw.githubusercontent.com/ahmed-rashad-alnaggar/laravel-remember-valid-cache/main/arts/PalestineBanner.svg)
 
 [![Latest Stable Version](https://img.shields.io/packagist/v/alnaggar/laravel-remember-valid-cache)](https://packagist.org/packages/alnaggar/laravel-remember-valid-cache)
 [![Total Downloads](https://img.shields.io/packagist/dt/alnaggar/laravel-remember-valid-cache)](https://packagist.org/packages/alnaggar/laravel-remember-valid-cache)
 [![License](https://img.shields.io/packagist/l/alnaggar/laravel-remember-valid-cache)](https://packagist.org/packages/alnaggar/laravel-remember-valid-cache)
 
-A small Laravel cache **macro** that keeps the last valid cached value until a valid replacement can be fetched.
+This package adds `Cache::rememberValid()` to Laravel. It keeps the last valid cached value until a refresh returns a valid replacement.
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 12+
+- PHP `^8.2`
+- Laravel `^12.0` or `^13.0` (Laravel 13 requires PHP 8.3 or later)
 
 ## Installation
 
@@ -35,7 +35,7 @@ $data = Cache::rememberValid(
 );
 ```
 
-The arguments are:
+If the first response is `['data' => [1, 2]]`, then `$data` contains that array and `Cache::get('external-data')` returns it. After 300 seconds, the next call tries to refresh it. If the response lacks a `data` field, the macro returns the previous array and waits another 300 seconds before retrying. HTTP exceptions still propagate.
 
 | Argument    | Type                                                  | Description                                                                                                                     |
 | ----------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -129,10 +129,22 @@ When a previous value exists, returning `null` causes the previous value to be r
 
 ## Testing
 
+From a checkout of this repository, run the suite against the included Laravel application. Tests use the array cache store and require no database or external cache server.
+
 ```bash
 composer install
 composer test
 composer lint
+```
+
+For Docker-based development, run `composer install` first, then start Laravel Sail. The included application also provides Laravel Boost.
+
+```bash
+test -f .env || cp .env.example .env
+vendor/bin/sail up -d
+vendor/bin/sail composer test
+vendor/bin/sail composer lint
+vendor/bin/sail down
 ```
 
 ## Contributing

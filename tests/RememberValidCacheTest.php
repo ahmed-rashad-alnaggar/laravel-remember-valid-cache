@@ -1,15 +1,16 @@
 <?php
 
-namespace Alnaggar\Laravel\RememberValidCache\Tests;
+namespace Tests;
 
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
+use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use RuntimeException;
 use UnexpectedValueException;
 
-class RememberValidCacheTest extends TestCase
+final class RememberValidCacheTest extends TestCase
 {
     public function test_it_returns_the_cached_value_while_fresh(): void
     {

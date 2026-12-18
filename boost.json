@@ -1,0 +1,16 @@
+{
+    "agents": [
+        "antigravity",
+        "claude_code",
+        "codex",
+        "copilot"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "sail": true,
+    "skills": [
+        "package-development"
+    ]
+}
